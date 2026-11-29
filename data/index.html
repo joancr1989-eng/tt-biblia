@@ -597,6 +597,12 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
+    .tag-paused {
+      background: var(--blue-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
     .tag-pending {
       background: var(--accent-soft);
       color: #fcd34d;
@@ -629,6 +635,19 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #6ee7b7;
+    }
+
+    .paused-summary {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     /* VIEW PANELS */
@@ -873,7 +892,7 @@
         <h1><span>311.419 mensajes</span> recopilados para amenizar tus giñadas</h1>
       </section>
 
-      <!-- BANNER DINÁMICO DE ESTRENO DE HOY -->
+      <!-- BANNER DINÁMICO ESTRENO DEL DÍA -->
       <div id="todayPremiereWrap"></div>
 
       <!-- BLOQUE PROTAGONISTA: EFEMÉRIDE DEL DÍA -->
@@ -1127,6 +1146,7 @@
       streak: 0,
       currentModeTitle: "",
       currentItemId: null,
+      currentSecKey: null,
       currentSectionKey: null,
       flowMode: "quiz",
       lastAction: null,
@@ -1227,6 +1247,63 @@
       return pMap[itemId] || null;
     }
 
+    function persistInProgressCheckpoint(itemId, nextIndex, nextScore, nextHits, nextStreak, total) {
+      if (!itemId || !total) return;
+      if (!state.progress[state.player]) state.progress[state.player] = {};
+      const prev = state.progress[state.player][itemId] || {};
+      const clampedIdx = Math.max(0, Math.min(Number(nextIndex) || 0, total));
+
+      if (clampedIdx >= total) {
+        return;
+      }
+
+      state.progress[state.player][itemId] = {
+        ...prev,
+        completado: Boolean(prev.completado),
+        en_curso: clampedIdx > 0,
+        qIndex: clampedIdx,
+        savedScore: Number(nextScore) || 0,
+        savedHits: Number(nextHits) || 0,
+        savedStreak: Number(nextStreak) || 0,
+        total,
+        bestScore: Math.max(prev.bestScore || 0, Number(nextScore) || 0),
+        bestHits: Math.max(prev.bestHits || 0, Number(nextHits) || 0),
+        fecha: getTodayISO()
+      };
+      localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
+    }
+
+    function clearInProgressCheckpoint(itemId, keepCompleted = true) {
+      if (!itemId || !state.progress[state.player] || !state.progress[state.player][itemId]) return;
+      const cur = state.progress[state.player][itemId];
+      if (keepCompleted && cur.completado) {
+        state.progress[state.player][itemId] = {
+          completado: true,
+          en_curso: false,
+          qIndex: 0,
+          savedScore: 0,
+          savedHits: 0,
+          savedStreak: 0,
+          total: cur.total,
+          bestScore: cur.bestScore || 0,
+          bestHits: cur.bestHits || 0,
+          fecha: cur.fecha || getTodayISO()
+        };
+      } else {
+        delete state.progress[state.player][itemId];
+      }
+      localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
+    }
+
+    function resetSpecialProgress(event, secKey, itemId) {
+      if (event) event.stopPropagation();
+      clearInProgressCheckpoint(itemId, true);
+      showToast("Progreso reiniciado desde la 1");
+      if (secKey) {
+        openCatalogSection(secKey);
+      }
+    }
+
     function saveItemCompletion(itemId, score, hits, total) {
       if (!itemId) return;
       if (!state.progress[state.player]) state.progress[state.player] = {};
@@ -1236,6 +1313,11 @@
 
       const record = {
         completado: true,
+        en_curso: false,
+        qIndex: 0,
+        savedScore: 0,
+        savedHits: 0,
+        savedStreak: 0,
         bestScore,
         bestHits,
         total,
@@ -1258,7 +1340,6 @@
             if (remote[id]) {
               const r = remote[id];
               const local = ensurePlayerEntry(m);
-              // Compatibilidad con claves anidadas y claves planas antiguas ("carttelera.puntos")
               const remoteCartPts = (r.carttelera && typeof r.carttelera.puntos === "number")
                 ? r.carttelera.puntos
                 : (typeof r["carttelera.puntos"] === "number" ? r["carttelera.puntos"] : local.carttelera.puntos);
@@ -1283,6 +1364,7 @@
                 for (const [k, v] of Object.entries(r.progreso_especiales)) {
                   const prev = state.progress[m][k];
                   state.progress[m][k] = {
+                    ...(prev || {}),
                     ...v,
                     bestScore: Math.max(prev?.bestScore || 0, v.bestScore || 0),
                     bestHits: Math.max(prev?.bestHits || 0, v.bestHits || 0)
@@ -1432,7 +1514,6 @@
         return;
       }
 
-      // Prioriza el próximo estreno pendiente de hoy; si ya abrieron todos los de hoy, muestra el más reciente de hoy
       const upcomingToday = todays
         .filter(it => parseReleaseTime(it.release_date) > now)
         .sort((a, b) => parseReleaseTime(a.release_date) - parseReleaseTime(b.release_date));
@@ -1449,7 +1530,10 @@
       const secs = String(Math.floor((diffMs / 1000) % 60)).padStart(2, "0");
 
       const prog = getItemProgress(target.id);
-      const btnText = prog && prog.completado ? "Rejugar estreno →" : "Jugar estreno ahora →";
+      const hasPaused = Boolean(prog && prog.en_curso && prog.qIndex > 0);
+      const btnText = hasPaused
+        ? `Continuar (${prog.qIndex}/${prog.total}) →`
+        : (prog && prog.completado ? "Rejugar estreno →" : "Jugar estreno ahora →");
 
       wrap.innerHTML = `
         <section class="today-premiere-banner ${isLive ? "is-live" : ""}">
@@ -1476,7 +1560,6 @@
         </section>
       `;
 
-      // Cuando llegue a cero, refrescar badges de portada también
       updatePortalBadges();
     }
 
@@ -1540,12 +1623,10 @@
       const threeDaysMs = 3 * 86400000;
       const items = (state.catalogo[secKey] || []).filter(x => x.visible !== false);
 
-      // Publicados: ordenados de más reciente a más antiguo
       const publicados = items
         .filter(x => parseReleaseTime(x.release_date) <= now)
         .sort((a, b) => parseReleaseTime(b.release_date) - parseReleaseTime(a.release_date));
 
-      // Próximamente: ordenados por estreno más cercano
       const proximos = items
         .filter(x => parseReleaseTime(x.release_date) > now)
         .sort((a, b) => parseReleaseTime(a.release_date) - parseReleaseTime(b.release_date));
@@ -1554,25 +1635,39 @@
         const prog = getItemProgress(item.id);
         const relTs = parseReleaseTime(item.release_date);
         const isNew = !isLocked && (now - relTs) <= threeDaysMs;
+        const hasPaused = !isLocked && Boolean(prog && prog.en_curso && prog.qIndex > 0 && prog.qIndex < (prog.total || 9999));
 
         let badgesHtml = "";
         if (isLocked) {
           badgesHtml += `<span class="tag-pill tag-locked">🔒 Estreno: ${formatReleaseLabel(item.release_date)}</span>`;
         } else {
           if (isNew) badgesHtml += `<span class="tag-pill tag-new">🆕 Estreno</span>`;
-          if (prog && prog.completado) {
+          if (hasPaused) {
+            badgesHtml += `<span class="tag-pill tag-paused">⏸ En curso: ${prog.qIndex}/${prog.total}</span>`;
+          } else if (prog && prog.completado) {
             badgesHtml += `<span class="tag-pill tag-done">✅ Completado</span>`;
           } else {
             badgesHtml += `<span class="tag-pill tag-pending">Pendiente</span>`;
           }
         }
 
-        const rightHtml = isLocked
-          ? `<button class="btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">Bloqueado</button>`
-          : `
+        let rightHtml = "";
+        if (isLocked) {
+          rightHtml = `<button class="btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">Bloqueado</button>`;
+        } else if (hasPaused) {
+          rightHtml = `
+            <div class="paused-summary">Guardado: ${prog.savedScore || 0} pts · ${prog.savedHits || 0} aciertos</div>
+            <div class="card-actions-row">
+              <button class="btn-secondary" style="padding:9px 12px; font-size:12.5px;" onclick="resetSpecialProgress(event, '${secKey}', '${item.id}')">🔄 Desde 1</button>
+              <button class="btn-primary" style="padding:9px 15px; font-size:13px;">Continuar (${prog.qIndex + 1}/${prog.total}) →</button>
+            </div>
+          `;
+        } else {
+          rightHtml = `
             ${prog && prog.completado ? `<div class="score-summary">Récord: ${prog.bestScore} pts (${prog.bestHits}/${prog.total})</div>` : ""}
             <button class="btn-primary" style="padding:9px 15px; font-size:13px;">${prog && prog.completado ? "Rejugar →" : "Jugar →"}</button>
           `;
+        }
 
         return `
           <div class="item-card ${isLocked ? "locked" : "unlocked"}" ${isLocked ? "" : `onclick="launchCatalogItem('${secKey}', '${item.id}')"`}>
@@ -1730,7 +1825,7 @@
       showSectionView(html);
     }
 
-    async function launchCatalogItem(secKey, itemId) {
+    async function launchCatalogItem(secKey, itemId, forceRestart = false) {
       const list = state.catalogo[secKey] || [];
       const item = list.find(x => x.id === itemId);
       if (!item) return;
@@ -1747,22 +1842,35 @@
       }
 
       state.currentItemId = item.id;
+      state.currentSecKey = secKey;
       state.backAction = () => openCatalogSection(secKey);
-      state.lastAction = () => launchCatalogItem(secKey, itemId);
-      state.qIndex = 0;
-      state.roundScore = 0;
-      state.roundHits = 0;
-      state.streak = 0;
+      state.lastAction = () => launchCatalogItem(secKey, itemId, true);
 
       if (item.tipo === "capitulos" || Array.isArray(data.capitulos)) {
         const caps = [...extractArray(data, [])].sort((a, b) => (a.numero || 0) - (b.numero || 0));
         state.flowMode = "capitulos";
         state.currentQuestions = caps.map((c, idx) => ({ type: "capitulos", numero: c.numero || idx + 1, ...c }));
       } else {
-        // Mantiene el orden cronológico/narrativo original del archivo (sin barajar)
         const rawList = extractArray(data, []);
         state.flowMode = "especial";
         state.currentQuestions = rawList.map(q => normalizeQuizItem(q, "especial"));
+      }
+
+      const total = state.currentQuestions.length;
+      const saved = !forceRestart ? getItemProgress(item.id) : null;
+
+      if (saved && saved.en_curso && saved.qIndex > 0 && saved.qIndex < total) {
+        state.qIndex = saved.qIndex;
+        state.roundScore = saved.savedScore || 0;
+        state.roundHits = saved.savedHits || 0;
+        state.streak = saved.savedStreak || 0;
+        showToast(`Retomando desde la pregunta ${state.qIndex + 1}/${total}`);
+      } else {
+        if (forceRestart) clearInProgressCheckpoint(item.id, true);
+        state.qIndex = 0;
+        state.roundScore = 0;
+        state.roundHits = 0;
+        state.streak = 0;
       }
 
       showGameView(`${item.icono || "🎬"} ${item.titulo}`);
@@ -2009,6 +2117,7 @@
         return;
       }
       state.currentItemId = null;
+      state.currentSecKey = null;
       state.backAction = () => goHome();
       state.flowMode = "quiz";
       state.lastAction = () => startEfemeride();
@@ -2023,6 +2132,7 @@
 
     async function startGame(mode) {
       state.currentItemId = null;
+      state.currentSecKey = null;
       state.backAction = () => openMinijuegosHub();
       state.flowMode = "quiz";
       state.lastAction = () => startGame(mode);
@@ -2061,6 +2171,7 @@
 
       const data = await loadJsonSafe(DATA_PATHS[sec], { items: [] });
       state.currentItemId = null;
+      state.currentSecKey = null;
       state.backAction = () => openCategoriasHub();
       state.flowMode = "quiz";
       state.lastAction = () => startSectionQuiz(sec);
@@ -2074,6 +2185,9 @@
     }
 
     function replayCurrentMode() {
+      if (state.currentItemId) {
+        clearInProgressCheckpoint(state.currentItemId, true);
+      }
       if (typeof state.lastAction === "function") {
         state.lastAction();
       } else {
@@ -2198,6 +2312,7 @@
       btns.forEach(b => b.disabled = true);
 
       const q = state.currentQuestions[state.qIndex];
+      const total = state.currentQuestions.length;
       const isOk = selected === correct;
 
       if (isOk) {
@@ -2211,6 +2326,20 @@
         btns[selected].classList.add("wrong");
         if (btns[correct]) btns[correct].classList.add("correct");
         state.streak = 0;
+      }
+
+      if (state.currentItemId && total > 0) {
+        const nextIdx = state.qIndex + 1;
+        if (nextIdx < total) {
+          persistInProgressCheckpoint(
+            state.currentItemId,
+            nextIdx,
+            state.roundScore,
+            state.roundHits,
+            state.streak,
+            total
+          );
+        }
       }
 
       const fb = document.getElementById("feedbackBox");
