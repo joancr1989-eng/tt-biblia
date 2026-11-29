@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-11-26T17:05:00+01:00",
+  "ultima_actualizacion": "2026-11-29T08:35:00+01:00",
   "carttelera": [
     {
       "id": "marzal_turca",
@@ -16,7 +16,7 @@
       "titulo": "El TT: Triangulito Team FC",
       "subtitulo": "150 preguntas · Historia del glorioso TT (2012–2026)",
       "icono": "⚽",
-      "release_date": "2026-12-02T00:00:00+01:00"
+      "release_date": "2026-12-03T00:00:00+01:00"
     },
     {
       "id": "solteros_vs_casados",
@@ -24,7 +24,7 @@
       "titulo": "Solteros vs Casados: La Guerra Civil",
       "subtitulo": "80 preguntas · Topos, novias y bandos (2012–2025)",
       "icono": "⚔️",
-      "release_date": "2026-12-09T00:00:00+01:00"
+      "release_date": "2026-12-12T00:00:00+01:00"
     },
     {
       "id": "verano_germi_2015",
@@ -32,7 +32,7 @@
       "titulo": "Germi 2015: UNCHAINED",
       "subtitulo": "80 preguntas · El verano de nuestras vidas (+18)",
       "icono": "🔞",
-      "release_date": "2026-12-16T00:00:00+01:00"
+      "release_date": "2026-12-15T00:00:00+01:00"
     }
   ],
   "historia_tt": [
@@ -48,9 +48,9 @@
       "id": "especial_confinamiento",
       "archivo": "data/historia_tt/especial_confinamiento.json",
       "titulo": "El Confinamiento del TT (2020)",
-      "subtitulo": "Pandemia, Estado de Alarma y encierro histórico",
+      "subtitulo": "100 preguntas · Pandemia, Estado de Alarma y encierro histórico",
       "icono": "😷",
-      "release_date": "2026-12-03T00:00:00+01:00"
+      "release_date": "2026-12-06T00:00:00+01:00"
     }
   ],
   "Informe Robinson": [
@@ -58,7 +58,7 @@
       "id": "poligrafo_hugo",
       "archivo": "data/poligrafo/hugo.json",
       "titulo": "Expediente Hugo",
-      "subtitulo": "150 preguntas · Tú saps qui és mon tio?",
+      "subtitulo": "126 preguntas · Tú saps qui és mon tio?",
       "icono": "🕵️",
       "release_date": "2026-11-30T00:00:00+01:00"
     }
