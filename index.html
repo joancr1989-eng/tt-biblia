@@ -597,6 +597,12 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
+    .tag-paused {
+      background: var(--blue-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
     .tag-pending {
       background: var(--accent-soft);
       color: #fcd34d;
@@ -629,6 +635,19 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #6ee7b7;
+    }
+
+    .paused-summary {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
 
@@ -1248,6 +1267,7 @@
       streak: 0,
       currentModeTitle: "",
       currentItemId: null,
+      currentSecKey: null,
       currentSectionKey: null,
       flowMode: "quiz",
       lastAction: null,
@@ -1299,6 +1319,7 @@
           openEfemeridesHub();
         }
       }
+      hydrateProgressFromCloud(true);
     }
 
     function getTodayISO() {
@@ -1354,6 +1375,72 @@
       return pMap[itemId] || null;
     }
 
+    function persistInProgressCheckpoint(itemId, nextIndex, nextScore, nextHits, nextStreak, total) {
+      if (!itemId || !total) return;
+      if (!state.progress[state.player]) state.progress[state.player] = {};
+      const prev = state.progress[state.player][itemId] || {};
+      const clampedIdx = Math.max(0, Math.min(Number(nextIndex) || 0, total));
+
+      if (clampedIdx >= total) {
+        return;
+      }
+
+      const checkpointRecord = {
+        ...prev,
+        completado: Boolean(prev.completado),
+        en_curso: clampedIdx > 0,
+        qIndex: clampedIdx,
+        savedScore: Number(nextScore) || 0,
+        savedHits: Number(nextHits) || 0,
+        savedStreak: Number(nextStreak) || 0,
+        total,
+        bestScore: Math.max(prev.bestScore || 0, Number(nextScore) || 0),
+        bestHits: Math.max(prev.bestHits || 0, Number(nextHits) || 0),
+        fecha: getTodayISO()
+      };
+      state.progress[state.player][itemId] = checkpointRecord;
+      localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
+      if (window.TTFirebase && typeof window.TTFirebase.syncItemProgress === "function") {
+        window.TTFirebase.syncItemProgress(state.player, itemId, checkpointRecord);
+      }
+    }
+
+    function clearInProgressCheckpoint(itemId, keepCompleted = true) {
+      if (!itemId || !state.progress[state.player] || !state.progress[state.player][itemId]) return;
+      const cur = state.progress[state.player][itemId];
+      if (keepCompleted && cur.completado) {
+        state.progress[state.player][itemId] = {
+          completado: true,
+          en_curso: false,
+          qIndex: 0,
+          savedScore: 0,
+          savedHits: 0,
+          savedStreak: 0,
+          total: cur.total,
+          bestScore: cur.bestScore || 0,
+          bestHits: cur.bestHits || 0,
+          fecha: cur.fecha || getTodayISO()
+        };
+      } else {
+        delete state.progress[state.player][itemId];
+      }
+      localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
+      if (window.TTFirebase && typeof window.TTFirebase.syncItemProgress === "function") {
+        window.TTFirebase.syncItemProgress(state.player, itemId, state.progress[state.player][itemId] || { completado: false, en_curso: false, qIndex: 0 });
+      }
+    }
+
+    function resetSpecialProgress(event, secKey, itemId) {
+      if (event) event.stopPropagation();
+      clearInProgressCheckpoint(itemId, true);
+      showToast("Progreso reiniciado desde la 1");
+      if (secKey === "__efemerides__") {
+        openEfemeridesHub();
+      } else if (secKey) {
+        openCatalogSection(secKey);
+      }
+    }
+
     function saveItemCompletion(itemId, score, hits, total) {
       if (!itemId) return;
       if (!state.progress[state.player]) state.progress[state.player] = {};
@@ -1363,6 +1450,11 @@
 
       const record = {
         completado: true,
+        en_curso: false,
+        qIndex: 0,
+        savedScore: 0,
+        savedHits: 0,
+        savedStreak: 0,
         bestScore,
         bestHits,
         total,
@@ -1376,51 +1468,103 @@
       }
     }
 
+    function mergeRemotePlayersIntoState(remote) {
+      if (!remote || typeof remote !== "object") return false;
+      const todayISO = getTodayISO();
+      let changed = false;
+
+      for (const m of MIEMBROS) {
+        const id = m.toLowerCase();
+        const r = remote[id];
+        if (!r) continue;
+
+        const local = ensurePlayerEntry(m);
+        const remoteCartPts = (r.carttelera && typeof r.carttelera.puntos === "number")
+          ? r.carttelera.puntos
+          : (typeof r["carttelera.puntos"] === "number" ? r["carttelera.puntos"] : local.carttelera.puntos);
+
+        let remoteDailyPts = local.reto_diario.puntos;
+        if (r.reto_diario && r.reto_diario.fecha === todayISO && typeof r.reto_diario.puntos === "number") {
+          remoteDailyPts = r.reto_diario.puntos;
+        } else if (r["reto_diario.fecha"] === todayISO && typeof r["reto_diario.puntos"] === "number") {
+          remoteDailyPts = r["reto_diario.puntos"];
+        }
+
+        const nextRankingTotal = Math.max(local.ranking_total || 0, r.ranking_total || 0);
+        const nextDailyPts = Math.max(local.reto_diario.puntos || 0, remoteDailyPts || 0);
+        const nextCartPts = Math.max(local.carttelera.puntos || 0, remoteCartPts || 0);
+
+        if (
+          nextRankingTotal !== (local.ranking_total || 0) ||
+          nextDailyPts !== (local.reto_diario.puntos || 0) ||
+          nextCartPts !== (local.carttelera.puntos || 0)
+        ) {
+          changed = true;
+        }
+
+        state.scores[m] = {
+          nombre: m,
+          ranking_total: nextRankingTotal,
+          reto_diario: { fecha: todayISO, puntos: nextDailyPts },
+          carttelera: { puntos: nextCartPts }
+        };
+
+        if (r.progreso_especiales && typeof r.progreso_especiales === "object") {
+          if (!state.progress[m]) state.progress[m] = {};
+          for (const [k, v] of Object.entries(r.progreso_especiales)) {
+            if (!v || typeof v !== "object") continue;
+            const prev = state.progress[m][k] || {};
+            const useRemotePaused = Boolean(v.en_curso && (v.qIndex || 0) > 0 && (!prev.en_curso || (v.qIndex || 0) >= (prev.qIndex || 0)));
+            const useLocalPaused = Boolean(prev.en_curso && (prev.qIndex || 0) > 0 && !useRemotePaused);
+            const merged = {
+              ...prev,
+              ...v,
+              completado: Boolean(prev.completado || v.completado),
+              en_curso: useRemotePaused ? true : (useLocalPaused ? true : false),
+              qIndex: useRemotePaused ? (v.qIndex || 0) : (useLocalPaused ? (prev.qIndex || 0) : 0),
+              savedScore: useRemotePaused ? (v.savedScore || 0) : (useLocalPaused ? (prev.savedScore || 0) : 0),
+              savedHits: useRemotePaused ? (v.savedHits || 0) : (useLocalPaused ? (prev.savedHits || 0) : 0),
+              savedStreak: useRemotePaused ? (v.savedStreak || 0) : (useLocalPaused ? (prev.savedStreak || 0) : 0),
+              bestScore: Math.max(prev.bestScore || 0, v.bestScore || 0),
+              bestHits: Math.max(prev.bestHits || 0, v.bestHits || 0),
+              total: v.total || prev.total
+            };
+            if (JSON.stringify(prev) !== JSON.stringify(merged)) {
+              changed = true;
+            }
+            state.progress[m][k] = merged;
+          }
+        }
+      }
+
+      if (changed) {
+        localStorage.setItem("ttpedia_scores", JSON.stringify(state.scores));
+        localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
+      }
+      return changed;
+    }
+
+    async function hydrateProgressFromCloud(reopenIfSectionActive = false) {
+      for (let i = 0; i < 25; i++) {
+        if (window.TTFirebase && typeof window.TTFirebase.fetchAllPlayers === "function") break;
+        await new Promise(r => setTimeout(r, 120));
+      }
+      if (!window.TTFirebase || typeof window.TTFirebase.fetchAllPlayers !== "function") return;
+      const remote = await window.TTFirebase.fetchAllPlayers();
+      const changed = mergeRemotePlayersIntoState(remote);
+      if (reopenIfSectionActive && document.getElementById("sectionView")?.classList.contains("active")) {
+        if (state.currentSectionKey) {
+          openCatalogSection(state.currentSectionKey);
+        } else if (changed && document.getElementById("sectionContent")?.innerHTML.includes("Efemérides")) {
+          openEfemeridesHub();
+        }
+      }
+    }
+
     async function openRankingModal() {
       if (window.TTFirebase && typeof window.TTFirebase.fetchAllPlayers === "function") {
         const remote = await window.TTFirebase.fetchAllPlayers();
-        if (remote) {
-          for (const m of MIEMBROS) {
-            const id = m.toLowerCase();
-            if (remote[id]) {
-              const r = remote[id];
-              const local = ensurePlayerEntry(m);
-              // Compatibilidad con claves anidadas y claves planas antiguas ("carttelera.puntos")
-              const remoteCartPts = (r.carttelera && typeof r.carttelera.puntos === "number")
-                ? r.carttelera.puntos
-                : (typeof r["carttelera.puntos"] === "number" ? r["carttelera.puntos"] : local.carttelera.puntos);
-
-              const todayISO = getTodayISO();
-              let remoteDailyPts = local.reto_diario.puntos;
-              if (r.reto_diario && r.reto_diario.fecha === todayISO && typeof r.reto_diario.puntos === "number") {
-                remoteDailyPts = r.reto_diario.puntos;
-              } else if (r["reto_diario.fecha"] === todayISO && typeof r["reto_diario.puntos"] === "number") {
-                remoteDailyPts = r["reto_diario.puntos"];
-              }
-
-              state.scores[m] = {
-                nombre: m,
-                ranking_total: Math.max(local.ranking_total, r.ranking_total || 0),
-                reto_diario: { fecha: todayISO, puntos: Math.max(local.reto_diario.puntos, remoteDailyPts) },
-                carttelera: { puntos: Math.max(local.carttelera.puntos, remoteCartPts) }
-              };
-
-              if (r.progreso_especiales && typeof r.progreso_especiales === "object") {
-                if (!state.progress[m]) state.progress[m] = {};
-                for (const [k, v] of Object.entries(r.progreso_especiales)) {
-                  const prev = state.progress[m][k];
-                  state.progress[m][k] = {
-                    ...v,
-                    bestScore: Math.max(prev?.bestScore || 0, v.bestScore || 0),
-                    bestHits: Math.max(prev?.bestHits || 0, v.bestHits || 0)
-                  };
-                }
-              }
-            }
-          }
-          localStorage.setItem("ttpedia_scores", JSON.stringify(state.scores));
-          localStorage.setItem("ttpedia_progress", JSON.stringify(state.progress));
-        }
+        mergeRemotePlayersIntoState(remote);
       }
       renderRanking("daily");
       document.getElementById("rankingModal").classList.add("open");
@@ -1559,7 +1703,6 @@
         return;
       }
 
-      // Prioriza el próximo estreno pendiente de hoy; si ya abrieron todos los de hoy, muestra el más reciente de hoy
       const upcomingToday = todays
         .filter(it => parseReleaseTime(it.release_date) > now)
         .sort((a, b) => parseReleaseTime(a.release_date) - parseReleaseTime(b.release_date));
@@ -1576,7 +1719,10 @@
       const secs = String(Math.floor((diffMs / 1000) % 60)).padStart(2, "0");
 
       const prog = getItemProgress(target.id);
-      const btnText = prog && prog.completado ? "Rejugar estreno →" : "Jugar estreno ahora →";
+      const hasPaused = Boolean(prog && prog.en_curso && prog.qIndex > 0 && prog.qIndex < (prog.total || 9999));
+      const btnText = hasPaused
+        ? `Continuar (${prog.qIndex}/${prog.total}) →`
+        : (prog && prog.completado ? "Rejugar estreno →" : "Jugar estreno ahora →");
 
       wrap.innerHTML = `
         <section class="today-premiere-banner ${isLive ? "is-live" : ""}">
@@ -1603,7 +1749,6 @@
         </section>
       `;
 
-      // Cuando llegue a cero, refrescar badges de portada también
       updatePortalBadges();
     }
 
@@ -1643,10 +1788,15 @@
       }
       updatePortalBadges();
       startTodayPremiereWatcher();
+      hydrateProgressFromCloud(true);
     }
 
     function openCatalogSection(secKey) {
       state.currentSectionKey = secKey;
+      if (!state._cloudHydratedOnce) {
+        state._cloudHydratedOnce = true;
+        hydrateProgressFromCloud(true);
+      }
       const metaMap = {
         carttelera: {
           title: "🎬 Estrenos de CarTTelera",
@@ -1667,12 +1817,10 @@
       const threeDaysMs = 3 * 86400000;
       const items = (state.catalogo[secKey] || []).filter(x => x.visible !== false);
 
-      // Publicados: ordenados de más reciente a más antiguo
       const publicados = items
         .filter(x => parseReleaseTime(x.release_date) <= now)
         .sort((a, b) => parseReleaseTime(b.release_date) - parseReleaseTime(a.release_date));
 
-      // Próximamente: ordenados por estreno más cercano
       const proximos = items
         .filter(x => parseReleaseTime(x.release_date) > now)
         .sort((a, b) => parseReleaseTime(a.release_date) - parseReleaseTime(b.release_date));
@@ -1681,25 +1829,39 @@
         const prog = getItemProgress(item.id);
         const relTs = parseReleaseTime(item.release_date);
         const isNew = !isLocked && (now - relTs) <= threeDaysMs;
+        const hasPaused = !isLocked && Boolean(prog && prog.en_curso && prog.qIndex > 0 && prog.qIndex < (prog.total || 9999));
 
         let badgesHtml = "";
         if (isLocked) {
           badgesHtml += `<span class="tag-pill tag-locked">🔒 Estreno: ${formatReleaseLabel(item.release_date)}</span>`;
         } else {
           if (isNew) badgesHtml += `<span class="tag-pill tag-new">🆕 Estreno</span>`;
-          if (prog && prog.completado) {
+          if (hasPaused) {
+            badgesHtml += `<span class="tag-pill tag-paused">⏸ En curso: ${prog.qIndex}/${prog.total}</span>`;
+          } else if (prog && prog.completado) {
             badgesHtml += `<span class="tag-pill tag-done">✅ Completado</span>`;
           } else {
             badgesHtml += `<span class="tag-pill tag-pending">Pendiente</span>`;
           }
         }
 
-        const rightHtml = isLocked
-          ? `<button class="btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">Bloqueado</button>`
-          : `
+        let rightHtml = "";
+        if (isLocked) {
+          rightHtml = `<button class="btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">Bloqueado</button>`;
+        } else if (hasPaused) {
+          rightHtml = `
+            <div class="paused-summary">Guardado: ${prog.savedScore || 0} pts · ${prog.savedHits || 0} aciertos</div>
+            <div class="card-actions-row">
+              <button class="btn-secondary" style="padding:9px 12px; font-size:12.5px;" onclick="resetSpecialProgress(event, '${secKey}', '${item.id}')">🔄 Desde 1</button>
+              <button class="btn-primary" style="padding:9px 15px; font-size:13px;">Continuar (${prog.qIndex + 1}/${prog.total}) →</button>
+            </div>
+          `;
+        } else {
+          rightHtml = `
             ${prog && prog.completado ? `<div class="score-summary">Récord: ${prog.bestScore} pts (${prog.bestHits}/${prog.total})</div>` : ""}
             <button class="btn-primary" style="padding:9px 15px; font-size:13px;">${prog && prog.completado ? "Rejugar →" : "Jugar →"}</button>
           `;
+        }
 
         return `
           <div class="item-card ${isLocked ? "locked" : "unlocked"}" ${isLocked ? "" : `onclick="launchCatalogItem('${secKey}', '${item.id}')"`}>
@@ -1883,6 +2045,18 @@
         bio.hora_pico ? `<span class="bio-stat-tag">⏰ Hora pico: ${bio.hora_pico}</span>` : ""
       ].filter(Boolean).join("");
 
+      const saved = state.currentItemId ? getItemProgress(state.currentItemId) : null;
+      const hasPaused = Boolean(saved && saved.en_curso && saved.qIndex > 0 && saved.qIndex < totalPregs);
+
+      const ctaButtonsHtml = hasPaused
+        ? `
+          <div class="card-actions-row">
+            <button class="btn-secondary" onclick="restartQuizFromBio()">🔄 Empezar desde la 1</button>
+            <button class="btn-primary" onclick="startQuizFromBio()">Continuar Polígrafo (${saved.qIndex + 1}/${totalPregs}) →</button>
+          </div>
+        `
+        : `<button class="btn-primary" onclick="startQuizFromBio()">Comenzar el Polígrafo (${totalPregs} preguntas) →</button>`;
+
       const html = `
         <div class="bio-intro-box">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
@@ -1901,8 +2075,8 @@
           ${(obsHtml || quotesHtml) ? `<div class="bio-grid">${obsHtml}${quotesHtml}</div>` : ""}
 
           <div class="bio-cta-row">
-            <span style="font-size:13px; color:var(--muted);">Polígrafo listo: <strong style="color:var(--text);">${totalPregs} preguntas</strong> desclasificadas.</span>
-            <button class="btn-primary" onclick="startQuizFromBio()">Comenzar el Polígrafo (${totalPregs} preguntas) →</button>
+            <span style="font-size:13px; color:var(--muted);">${hasPaused ? `Progreso guardado: <strong style="color:#93c5fd;">${saved.qIndex}/${totalPregs}</strong> (${saved.savedScore || 0} pts)` : `Polígrafo listo: <strong style="color:var(--text);">${totalPregs} preguntas</strong> desclasificadas.`}</span>
+            ${ctaButtonsHtml}
           </div>
         </div>
       `;
@@ -1915,12 +2089,24 @@
       renderQuestion();
     }
 
+    function restartQuizFromBio() {
+      if (state.currentItemId) {
+        clearInProgressCheckpoint(state.currentItemId, true);
+      }
+      state.qIndex = 0;
+      state.roundScore = 0;
+      state.roundHits = 0;
+      state.streak = 0;
+      showGameView(state.currentModeTitle);
+      renderQuestion();
+    }
+
     function openCurrentBioModal() {
       if (!state.currentBio) return;
       renderBioIntroScreen(state.currentBio, state.currentQuestions.length);
     }
 
-    async function launchCatalogItem(secKey, itemId) {
+    async function launchCatalogItem(secKey, itemId, forceRestart = false) {
       const list = state.catalogo[secKey] || [];
       const item = list.find(x => x.id === itemId);
       if (!item) return;
@@ -1937,22 +2123,35 @@
       }
 
       state.currentItemId = item.id;
+      state.currentSecKey = secKey;
       state.backAction = () => openCatalogSection(secKey);
-      state.lastAction = () => launchCatalogItem(secKey, itemId);
-      state.qIndex = 0;
-      state.roundScore = 0;
-      state.roundHits = 0;
-      state.streak = 0;
+      state.lastAction = () => launchCatalogItem(secKey, itemId, true);
 
       if (item.tipo === "capitulos" || Array.isArray(data.capitulos)) {
         const caps = [...extractArray(data, [])].sort((a, b) => (a.numero || 0) - (b.numero || 0));
         state.flowMode = "capitulos";
         state.currentQuestions = caps.map((c, idx) => ({ type: "capitulos", numero: c.numero || idx + 1, ...c }));
       } else {
-        // Mantiene el orden cronológico/narrativo original del archivo (sin barajar)
         const rawList = extractArray(data, []);
         state.flowMode = "especial";
         state.currentQuestions = sortChronological(rawList.map(q => normalizeQuizItem(q, "especial")));
+      }
+
+      const total = state.currentQuestions.length;
+      const saved = !forceRestart ? getItemProgress(item.id) : null;
+
+      if (saved && saved.en_curso && saved.qIndex > 0 && saved.qIndex < total) {
+        state.qIndex = saved.qIndex;
+        state.roundScore = saved.savedScore || 0;
+        state.roundHits = saved.savedHits || 0;
+        state.streak = saved.savedStreak || 0;
+        showToast(`Retomando desde la pregunta ${state.qIndex + 1}/${total}`);
+      } else {
+        if (forceRestart) clearInProgressCheckpoint(item.id, true);
+        state.qIndex = 0;
+        state.roundScore = 0;
+        state.roundHits = 0;
+        state.streak = 0;
       }
 
       state.currentModeTitle = `${item.icono || "🎬"} ${item.titulo}`;
@@ -1976,7 +2175,7 @@
       return fallback;
     }
 
-        function rebalanceOptionsBalanced(opciones, correctaIdx) {
+    function rebalanceOptionsBalanced(opciones, correctaIdx) {
       if (!Array.isArray(opciones) || opciones.length !== 4) {
         return { opciones, correcta: correctaIdx };
       }
@@ -1987,7 +2186,6 @@
       const correctText = opciones[correctaIdx];
       const others = opciones.filter((_, i) => i !== correctaIdx);
 
-      // Peso equilibrado (25% por posición) penalizando repetir la posición anterior
       const lastPos = state.lastCorrectPos;
       const weights = [0, 1, 2, 3].map(pos => {
         if (lastPos === pos) return 0.08;
@@ -2020,7 +2218,7 @@
       return { opciones: finalOpts, correcta: targetPos };
     }
 
-function shuffle(arr) {
+    function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -2324,22 +2522,39 @@ function shuffle(arr) {
         const itemId = `efem_${item.mm_dd}`;
         const prog = getItemProgress(itemId);
         const isDone = Boolean(prog && prog.completado);
+        const hasPaused = Boolean(prog && prog.en_curso && prog.qIndex > 0 && prog.qIndex < (prog.total || 9999));
 
         let badges = "";
         if (item.offset === 0) {
           badges += `<span class="tag-pill tag-new">🔥 Reto de Hoy</span>`;
         }
-        badges += isDone
-          ? `<span class="tag-pill tag-done">✅ Completada</span>`
-          : `<span class="tag-pill tag-pending">Pendiente</span>`;
+        if (hasPaused) {
+          badges += `<span class="tag-pill tag-paused">⏸ En curso: ${prog.qIndex}/${prog.total}</span>`;
+        } else if (isDone) {
+          badges += `<span class="tag-pill tag-done">✅ Completada</span>`;
+        } else {
+          badges += `<span class="tag-pill tag-pending">Pendiente</span>`;
+        }
 
-        const rightHtml = `
-          ${isDone ? `<div class="score-summary">Récord: ${prog.bestScore} pts (${prog.bestHits}/${prog.total})</div>` : ""}
-          <button class="btn-primary" style="padding:9px 15px; font-size:13px;">${isDone ? "Rejugar →" : "Jugar →"}</button>
-        `;
+        const safeLabel = item.label.replace(/'/g, "\'");
+        let rightHtml = "";
+        if (hasPaused) {
+          rightHtml = `
+            <div class="paused-summary">Guardado: ${prog.savedScore || 0} pts · ${prog.savedHits || 0} aciertos</div>
+            <div class="card-actions-row">
+              <button class="btn-secondary" style="padding:9px 12px; font-size:12.5px;" onclick="resetSpecialProgress(event, '__efemerides__', '${itemId}')">🔄 Desde 1</button>
+              <button class="btn-primary" style="padding:9px 15px; font-size:13px;">Continuar (${prog.qIndex + 1}/${prog.total}) →</button>
+            </div>
+          `;
+        } else {
+          rightHtml = `
+            ${isDone ? `<div class="score-summary">Récord: ${prog.bestScore} pts (${prog.bestHits}/${prog.total})</div>` : ""}
+            <button class="btn-primary" style="padding:9px 15px; font-size:13px;">${isDone ? "Rejugar →" : "Jugar →"}</button>
+          `;
+        }
 
         return `
-          <div class="item-card unlocked" onclick="launchEfemerideDate('${item.mm_dd}', '${item.label.replace(/'/g, "\'")}')">
+          <div class="item-card unlocked" onclick="launchEfemerideDate('${item.mm_dd}', '${safeLabel}')">
             <div class="item-left">
               <div class="item-emoji">${item.offset === 0 ? "📅" : "📜"}</div>
               <div>
@@ -2377,29 +2592,45 @@ function shuffle(arr) {
       showSectionView(html);
     }
 
-    async function launchEfemerideDate(mm_dd, label) {
+    async function launchEfemerideDate(mm_dd, label, forceRestart = false) {
       const data = await loadJsonSafe(`${DATA_PATHS.efemeridesDir}${mm_dd}.json`, { preguntas: [] });
       const list = extractArray(data, []);
       if (!list.length) {
         showToast("No hay efemérides cargadas para ese día");
         return;
       }
-      state.currentItemId = `efem_${mm_dd}`;
+      const itemId = `efem_${mm_dd}`;
+      state.currentItemId = itemId;
+      state.currentSecKey = "__efemerides__";
       state.currentBio = null;
       state.backAction = () => openEfemeridesHub();
       state.flowMode = "quiz";
-      state.lastAction = () => launchEfemerideDate(mm_dd, label);
+      state.lastAction = () => launchEfemerideDate(mm_dd, label, true);
       state.currentQuestions = toQuizItems(list, [], "efemeride", null);
-      state.qIndex = 0;
-      state.roundScore = 0;
-      state.roundHits = 0;
-      state.streak = 0;
+
+      const total = state.currentQuestions.length;
+      const saved = !forceRestart ? getItemProgress(itemId) : null;
+      if (saved && saved.en_curso && saved.qIndex > 0 && saved.qIndex < total) {
+        state.qIndex = saved.qIndex;
+        state.roundScore = saved.savedScore || 0;
+        state.roundHits = saved.savedHits || 0;
+        state.streak = saved.savedStreak || 0;
+        showToast(`Retomando desde la pregunta ${state.qIndex + 1}/${total}`);
+      } else {
+        if (forceRestart) clearInProgressCheckpoint(itemId, true);
+        state.qIndex = 0;
+        state.roundScore = 0;
+        state.roundHits = 0;
+        state.streak = 0;
+      }
+
       showGameView(`📜 Efeméride (${label || mm_dd})`);
       renderQuestion();
     }
 
     async function startGame(mode) {
       state.currentItemId = null;
+      state.currentSecKey = null;
       state.backAction = () => openMinijuegosHub();
       state.flowMode = "quiz";
       state.lastAction = () => startGame(mode);
@@ -2438,6 +2669,7 @@ function shuffle(arr) {
 
       const data = await loadJsonSafe(DATA_PATHS[sec], { items: [] });
       state.currentItemId = null;
+      state.currentSecKey = null;
       state.backAction = () => openCategoriasHub();
       state.flowMode = "quiz";
       state.lastAction = () => startSectionQuiz(sec);
@@ -2451,6 +2683,9 @@ function shuffle(arr) {
     }
 
     function replayCurrentMode() {
+      if (state.currentItemId) {
+        clearInProgressCheckpoint(state.currentItemId, true);
+      }
       if (typeof state.lastAction === "function") {
         state.lastAction();
       } else {
@@ -2531,7 +2766,6 @@ function shuffle(arr) {
         options = q.frases.map(f => `“${f}”`);
         correctIdx = q.impostor;
       } else if (["especial", "efemeride", "pornopedia", "comidistta", "zona_vox"].includes(q.type)) {
-        // Anti-spoiler: nunca mostrar la cita antes de responder (se revela tras contestar)
         promptHtml = `
           <div style="font-weight:700; font-size:17.5px; margin-bottom:16px; line-height:1.45;">${q.pregunta}</div>
         `;
@@ -2582,6 +2816,7 @@ function shuffle(arr) {
       btns.forEach(b => b.disabled = true);
 
       const q = state.currentQuestions[state.qIndex];
+      const total = state.currentQuestions.length;
       const isOk = selected === correct;
 
       if (isOk) {
@@ -2595,6 +2830,20 @@ function shuffle(arr) {
         btns[selected].classList.add("wrong");
         if (btns[correct]) btns[correct].classList.add("correct");
         state.streak = 0;
+      }
+
+      if (state.currentItemId && total > 0) {
+        const nextIdx = state.qIndex + 1;
+        if (nextIdx < total) {
+          persistInProgressCheckpoint(
+            state.currentItemId,
+            nextIdx,
+            state.roundScore,
+            state.roundHits,
+            state.streak,
+            total
+          );
+        }
       }
 
       const fb = document.getElementById("feedbackBox");
