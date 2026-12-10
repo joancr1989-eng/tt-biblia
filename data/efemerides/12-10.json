@@ -4,15 +4,15 @@
   "total_preguntas": 72,
   "preguntas": [
     {
-      "pregunta": "Tras conocerse que Mauricio Pellegrino había tenido un accidente de esquí, ¿qué veredicto implacable soltó Miki sobre las habilidades del técnico argentino?",
+      "pregunta": "Tras conocerse que Mauricio Pellegrino había tenido un accidente de esquí, ¿quién sentenció «Ni esquiar ni entrenar ni tirar penaltis....»?",
       "cita": "Ni esquiar ni entrenar ni tirar penaltis....",
       "opciones": [
         "Jorge",
+        "Feme",
         "Joni",
-        "Miki",
-        "Feme"
+        "Miki"
       ],
-      "correcta": 2,
+      "correcta": 3,
       "explicacion": "Miki no tuvo piedad con el por entonces entrenador del Valencia CF, recordándole desde su faceta en los banquillos hasta el famoso penalti fallado en la final de Champions contra el Bayern.",
       "anio": 2012
     },
@@ -20,12 +20,12 @@
       "pregunta": "Rememorando una legendaria noche de altercados en 'Paco', ¿qué celebró Jorge haber salvado por encima de todo?",
       "cita": "Yo le dije a German...menos mal que hebsalvado mi cubata!",
       "opciones": [
-        "La cartera con la paga",
         "El cubata",
+        "La chaqueta nueva",
         "El móvil de la empresa",
-        "La chaqueta nueva"
+        "La cartera con la paga"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "En medio del caos de la pelea, la prioridad absoluta de Jorge fue mantener a salvo su preciado cubata y contárselo a Germi a gritos.",
       "anio": 2012
     },
@@ -34,11 +34,11 @@
       "cita": "Y luego en la marina de vuelta...Hugo mareando a una chica...",
       "opciones": [
         "Germi",
-        "Hugo",
         "Héctor",
+        "Hugo",
         "Joni"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "Jorge recordó que en el viaje de vuelta, Hugo se puso tan pesado y charlatán con una chica en la marina que la pobre tuvo que cambiarse de asiento.",
       "anio": 2012
     },
@@ -46,12 +46,12 @@
       "pregunta": "¿A quién delató Miki pasando un audio en el que roncaba de forma tan bestia que incluso Alba tenía que despertarle?",
       "cita": "Es increíble lo q ronca! Alba tenia q despertarle porq es una locura Jajajajajaja",
       "opciones": [
-        "Héctor",
-        "Jorge",
         "Joni",
-        "Germi"
+        "Germi",
+        "Jorge",
+        "Héctor"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Miki compartió un audio demoledor de Héctor roncando 'como un puercoespín', asegurando que era tan escandaloso que Alba no tenía más remedio que despertarlo.",
       "anio": 2012
     },
@@ -59,12 +59,12 @@
       "pregunta": "Cuando en el grupo le acusaron de roncar como una motosierra, ¿cuál fue la ingeniosa excusa que puso Héctor?",
       "cita": "La cama",
       "opciones": [
-        "La alergia otoñal",
-        "El tabaco",
+        "El cansancio del viaje",
         "La cama",
-        "El cansancio del viaje"
+        "El tabaco",
+        "La alergia otoñal"
       ],
-      "correcta": 2,
+      "correcta": 1,
       "explicacion": "Héctor intentó quitarse culpa diciendo escuetamente 'Tengo escusa: la cama', lo que desató aún más cachondeo entre sus amigos.",
       "anio": 2012
     },
@@ -72,12 +72,12 @@
       "pregunta": "¿A qué comparó poéticamente Miki sus propios ronquidos para intentar convencer al grupo de que él roncaba de forma relajante?",
       "cita": "Son como escuchar una sinfonía de Beethoven",
       "opciones": [
-        "Una suave brisa marina de verano",
+        "Una sinfonía de Beethoven",
         "El ronroneo de un gato persa",
-        "Son como escuchar una sinfonía de Beethoven",
-        "El motor afinado de un deportivo"
+        "El motor afinado de un deportivo",
+        "Una suave brisa marina de verano"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Miki se defendió diciendo que él roncaba 'en plan suave', elevando el sonido de sus propios ronquidos a la categoría de música clásica.",
       "anio": 2012
     },
@@ -85,12 +85,12 @@
       "pregunta": "¿Quién le cortó el rollo a Miki cuando este presumió de que él roncaba 'en plan suave'?",
       "cita": "Miki primer hombre del mundo k se oye roncar mientras duerme",
       "opciones": [
-        "Héctor",
+        "Joni",
         "Jorge",
-        "Feme",
-        "Joni"
+        "Héctor",
+        "Feme"
       ],
-      "correcta": 2,
+      "correcta": 3,
       "explicacion": "Feme fue implacable con la lógica aplastante de Miki, señalando lo imposible que es calificarse los propios ronquidos si estás completamente dormido.",
       "anio": 2012
     },
@@ -98,10 +98,10 @@
       "pregunta": "¿El casoplón de qué deportista español desató un intensísimo debate sociopolítico en el grupo?",
       "cita": "Habéis visto la casa de Lorenzo? Q puto desfase Enserio",
       "opciones": [
-        "Fernando Alonso",
+        "Rafa Nadal",
         "Jorge Lorenzo",
-        "Marc Márquez",
-        "Rafa Nadal"
+        "Fernando Alonso",
+        "Marc Márquez"
       ],
       "correcta": 1,
       "explicacion": "El vídeo de Jorge Lorenzo enseñando su mansión con piscina interior, ring de boxeo y discoteca encendió la mecha de una larguísima discusión entre Feme y el resto.",
@@ -111,12 +111,12 @@
       "pregunta": "¿Qué elemento del polémico vídeo de la casa de Jorge Lorenzo le pareció a Feme el colmo del mal gusto y la falta de sensibilidad?",
       "cita": "I con 2 perras en el jacuzzi",
       "opciones": [
-        "El mega gimnasio subterráneo",
-        "La discoteca privada",
         "Dos chicas en el jacuzzi",
-        "El ring de boxeo"
+        "El mega gimnasio subterráneo",
+        "El ring de boxeo",
+        "La discoteca privada"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Feme consideraba que con la crisis que se vivía en España, salir fardando con chicas en el jacuzzi era una provocación innecesaria.",
       "anio": 2013
     },
@@ -125,11 +125,11 @@
       "cita": "Feme 0 - La Marabunta 1",
       "opciones": [
         "El Triangulito Capitalista",
-        "La Marabunta",
         "La Nave del Misterio",
-        "Los Defensores del Lujo"
+        "Los Defensores del Lujo",
+        "La Marabunta"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "Jorge sentenció el fin de la discusión dando como ganadora a 'La Marabunta' frente a un Feme que defendía en solitario su indignación moral.",
       "anio": 2013
     },
@@ -137,12 +137,12 @@
       "pregunta": "Para animar a Miki de una dolorosa lesión en un dedo, ¿el mítico vídeo de qué seleccionador nacional rescató Jorge?",
       "cita": "\"Que sales adelante eh, que sales! Que te lo digo yo!\"",
       "opciones": [
-        "Luis Aragonés",
         "Vicente del Bosque",
-        "José Antonio Camacho",
-        "Javier Clemente"
+        "Javier Clemente",
+        "Luis Aragonés",
+        "José Antonio Camacho"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Jorge le envió el épico vídeo de Luis Aragonés arengando y gritándole al lesionado Juan Luis para insuflarle ánimos a Miki.",
       "anio": 2013
     },
@@ -150,12 +150,12 @@
       "pregunta": "Especulando sobre el amaño del sorteo de Champions, ¿a qué persona del entorno del grupo metió Joni en la conversación?",
       "cita": "Que nos toca el city y al madrid el olympiakos lo sabe hasta la podologa de miki",
       "opciones": [
-        "La abuela de Feme",
         "La podóloga de Miki",
-        "El peluquero de Jorge",
-        "El mecánico de Héctor"
+        "La abuela de Feme",
+        "El mecánico de Héctor",
+        "El peluquero de Jorge"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Joni usó a la podóloga de Miki como la referencia máxima de obviedad futbolística sobre la eterna suerte del Real Madrid en los sorteos.",
       "anio": 2013
     },
@@ -163,12 +163,12 @@
       "pregunta": "De cara al concurso de disfraces de la San Silvestre, ¿qué valiosa prenda de vestir lamentó Jorge tener lejos de casa?",
       "cita": "Tengo el batin de Tony Soprano en el pueblo",
       "opciones": [
-        "La capa de Drácula",
-        "El batín de Tony Soprano",
         "El chándal de táctel retro",
-        "La túnica medieval"
+        "La túnica medieval",
+        "El batín de Tony Soprano",
+        "La capa de Drácula"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "A Jorge se le ocurrió un disfraz digno de premio para la carrera popular, pero su preciado batín de mafioso estaba guardado en el pueblo.",
       "anio": 2013
     },
@@ -176,10 +176,10 @@
       "pregunta": "Al ver que Luis Enrique ponía a Pedro de lateral derecho, ¿con qué imagen nostrólogica definió Joni el planteamiento?",
       "cita": "Somos el barça manejado por guille en el pro desde el ático de casa miki",
       "opciones": [
-        "Feme borracho con el FIFA",
-        "Guille en el Pro desde el ático de casa Miki",
         "Héctor jugando al PC Fútbol",
-        "Jorge probando tácticas en la tablet"
+        "Guille en el Pro desde el ático de casa Miki",
+        "Jorge probando tácticas en la tablet",
+        "Feme borracho con el FIFA"
       ],
       "correcta": 1,
       "explicacion": "Joni comparó la extravagante alineación del Barcelona con las tardes viciando a la Play en el mítico ático de Miki con tácticas surrealistas.",
@@ -190,11 +190,11 @@
       "cita": "Elitegol",
       "opciones": [
         "Rojadirecta",
-        "Elitegol",
         "Pirlo TV",
+        "Elitegol",
         "TarjetaRoja"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "Héctor recomendó con precisión de experto 'Elitegol, en hd', salvándole la noche futbolera a Feme.",
       "anio": 2014
     },
@@ -204,23 +204,23 @@
       "opciones": [
         "Se las come el presidente",
         "Las tiran a la basura en Navidad",
-        "Las queman en san juan",
-        "Las guardan en el búnker de la liga"
+        "Las guardan en el búnker de la liga",
+        "Las queman en San Juan"
       ],
-      "correcta": 2,
+      "correcta": 3,
       "explicacion": "Feme bromeó con que la liga AFES tenía por tradición quemar los registros deportivos como si fueran hogueras de San Juan.",
       "anio": 2014
     },
     {
-      "pregunta": "Tras un exhaustivo análisis estadístico de Jorge sobre las probabilidades de los bombos de Champions, ¿qué honesta conclusión soltó Feme?",
+      "pregunta": "Tras un exhaustivo análisis estadístico de Jorge sobre las probabilidades de los bombos de Champions, ¿quién admitió «Yo esque no soy de pensar mucho»?",
       "cita": "Yo esque no soy de pensar mucho",
       "opciones": [
-        "Joni",
-        "Germi",
         "Héctor",
-        "Feme"
+        "Feme",
+        "Germi",
+        "Joni"
       ],
-      "correcta": 3,
+      "correcta": 1,
       "explicacion": "Feme se saturó con tanta matemática de bombo europeo y admitió sin complejos que lo suyo no era comerse tanto la cabeza con cálculos.",
       "anio": 2014
     },
@@ -228,12 +228,12 @@
       "pregunta": "¿Qué apodo le dedicó Jorge a Marzal tras debatir si en su viaje hubo amor o no?",
       "cita": "Aka Mr. Feelings",
       "opciones": [
-        "The turkish boy",
         "Aka Mr. Feelings",
-        "Mono en celo",
-        "JM de la Granja"
+        "JM de la Granja",
+        "The turkish boy",
+        "Mono en celo"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Tras interrogar a Marzal sobre las conclusiones sentimentales de su escapada, Jorge lo rebautizó con mucho cachondeo como 'JM18 Aka Mr. Feelings'.",
       "anio": 2015
     },
@@ -241,12 +241,12 @@
       "pregunta": "Cuando Feme propuso llevar a las respectivas parejas a la cena navideña, ¿quién se marcó una rápida excusa laboral?",
       "cita": "La mia.. curra mucho en Navidad",
       "opciones": [
-        "Jorge",
         "Germi",
         "Miki",
+        "Jorge",
         "Héctor"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Jorge esquivó traer a su chica a la cena del Triangulito argumentando que trabajaba demasiado en Navidad, a lo que Feme contestó con un irónico 'Buena salida'.",
       "anio": 2015
     },
@@ -255,11 +255,11 @@
       "cita": "Me salia cerveza hasta por la oreja",
       "opciones": [
         "Hugo",
-        "Germi",
         "Feme",
+        "Germi",
         "Joni"
       ],
-      "correcta": 2,
+      "correcta": 1,
       "explicacion": "Feme relató una de sus salidas épicas afirmando que al salir de la piscina casi se ahoga y le salía birra por las orejas.",
       "anio": 2015
     },
@@ -267,12 +267,12 @@
       "pregunta": "¿Con qué ocurrente pregunta contestó Feme cuando Germi sacó el tema de TheCeniTTa navideña?",
       "cita": "Pero fem funeral?",
       "opciones": [
-        "Pero fem funeral?",
-        "Paga el señorito Miki?",
-        "Hi ha barra lliure?",
-        "Va a vindre Marzalet?"
+        "¿Paga el señorito Miki?",
+        "¿Habrá barra libre?",
+        "¿Pero hacemos funeral?",
+        "¿Va a venir Marzalet?"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Germi preguntó por el día y hora de la cena y Feme, siempre optimista con las celebraciones del grupo, soltó 'Pero fem funeral?'.",
       "anio": 2015
     },
@@ -280,12 +280,12 @@
       "pregunta": "En pleno 12 de octubre de 2015, mientras el grupo deseaba 'bon profit', ¿con qué contundente corte de carne reapareció Héctor?",
       "cita": "Entraña",
       "opciones": [
-        "Chuleton",
-        "Secreto",
         "Entraña",
+        "Secreto",
+        "Chuletón",
         "Costillar"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Fiel a su estilo conciso y amante del buen comer, Héctor resumió su glorioso festín festivo con una sola palabra: 'Entraña'.",
       "anio": 2015
     },
@@ -293,12 +293,12 @@
       "pregunta": "¿Qué miembro del grupo acusó a Marzal de estar 'empotrando a una susodicha en mitad de la calle'?",
       "cita": "Man dit que estaves enpotrante a una susodicha en mig del carrer",
       "opciones": [
-        "Joni",
-        "Germi",
         "Jorge",
-        "Feme"
+        "Joni",
+        "Feme",
+        "Germi"
       ],
-      "correcta": 3,
+      "correcta": 2,
       "explicacion": "Feme le pidió cuentas a Marzal por rumores nocturnos de que andaba desatado en plena vía pública 'en plan mono en celo'.",
       "anio": 2016
     },
@@ -319,12 +319,12 @@
       "pregunta": "¿Quién recordó que casi ocurre una tragedia aérea justo cuando Marzal fichó a Messi?",
       "cita": "Pensar que lo ficho y casi la palma en avion",
       "opciones": [
-        "Hugo",
         "Feme",
         "Héctor",
+        "Hugo",
         "Germi"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Feme bromeó con los niveles estratosféricos del gafe de Marzal recordando un vuelo turbulento que coincidió con el fichaje.",
       "anio": 2016
     },
@@ -332,10 +332,10 @@
       "pregunta": "Miki preguntó si había planes para cenar y Feme se ofreció a ir con una modesta condición. ¿Cuál?",
       "cita": "Pero llevame a un buen restaurante",
       "opciones": [
-        "Pero pagas tú y el cubata",
-        "Pero llevame a un buen restaurante",
         "Pero que no haya valencianistas",
-        "Pero volvemos antes de las 12"
+        "Pero llévame a un buen restaurante",
+        "Pero volvemos antes de las 12",
+        "Pero pagas tú y el cubata"
       ],
       "correcta": 1,
       "explicacion": "Feme le dijo a Miki que le permitía invitarle a cenar, siempre y cuando le llevara a un restaurante de categoría.",
@@ -345,10 +345,10 @@
       "pregunta": "A diferencia de las altas exigencias de Feme, ¿qué plato tradicional le bastaba a Joni para entregarse a cenar con Miki?",
       "cita": "Yo si me haces un puchero para cenar soy todo tuyo",
       "opciones": [
-        "Una paella valenciana",
+        "Un kebab con salsa blanca",
         "Un bife de chorizo",
-        "Yo si me haces un puchero para cenar soy todo tuyo",
-        "Un kebab con salsa blanca"
+        "Un buen puchero casero",
+        "Una paella valenciana"
       ],
       "correcta": 2,
       "explicacion": "Joni fue mucho más sencillo: con un puchero casero ya estaba vendido para cualquier plan.",
@@ -373,10 +373,10 @@
       "opciones": [
         "Feme",
         "Jorge",
-        "Joni",
-        "Germi"
+        "Germi",
+        "Joni"
       ],
-      "correcta": 2,
+      "correcta": 3,
       "explicacion": "Joni recordó cómo TTino rajaba sin piedad de Feliciano López diciendo que el tal 'yakovic' (Djokovic) le metería un 6-0 en un abrir y cerrar de ojos.",
       "anio": 2016
     },
@@ -384,12 +384,12 @@
       "pregunta": "¿Cómo calificó Joni a Zinedine Zidane tras otra victoria agónica del Real Madrid sobre la bocina?",
       "cita": "Zidane, no se puede tener más flor, puto gabacho moro",
       "opciones": [
-        "Joni",
-        "Jorge",
         "Miki",
-        "Feme"
+        "Joni",
+        "Feme",
+        "Jorge"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "Indignado por el gol salvador madridista en el 85+, Joni estalló acusando a Zidane de tener una flor descomunal.",
       "anio": 2016
     },
@@ -397,12 +397,12 @@
       "pregunta": "¿En quién confiaba Joni más que en el Valencia CF para rascarle puntos al Madrid?",
       "cita": "Confio más en 11 errejon que en el Valencia",
       "opciones": [
-        "En 11 conos",
-        "En 11 errejon que en el Valencia",
+        "En 11 Errejón antes que en el Valencia",
+        "En los suplentes de Denis",
         "En el Rompeloas entero",
-        "En los suplentes de Denis"
+        "En 11 conos de entrenamiento"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Viendo el pésimo estado de forma ché, Joni sentenció que prefería confiar en once Íñigos Errejón antes que en el Valencia.",
       "anio": 2016
     },
@@ -423,12 +423,12 @@
       "pregunta": "¿Qué término geográfico-despectivo utilizó Germi para calificar el estadio del Villarreal?",
       "cita": "A paletolandia señores",
       "opciones": [
+        "A Paletolandia, señores",
+        "El pueblo de enfrente",
         "El búnker amarillo",
-        "A paletolandia señores",
-        "La huerta brava",
-        "El pueblo de enfrente"
+        "La huerta brava"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "En la previa del partido de Liga ante el Villarreal, Germi inauguró la jornada anunciando la visita a 'paletolandia'.",
       "anio": 2017
     },
@@ -436,10 +436,10 @@
       "pregunta": "¿Quién rebajó sus ambiciones en La Liga diciendo que solo le importaba la distancia con el 4º puesto?",
       "cita": "Yo ya solo miro la diferencia con el sevilla",
       "opciones": [
-        "Jorge",
         "Feme",
+        "Hugo",
         "Miki",
-        "Hugo"
+        "Jorge"
       ],
       "correcta": 2,
       "explicacion": "Miki prefirió bajarse del tren del título o del podio y centrarse únicamente en la pugna por entrar a Champions frente al Sevilla.",
@@ -449,12 +449,12 @@
       "pregunta": "Ante la amenaza de que jugase André Gomes de titular en el Barça, ¿a quién prefería Joni en el once?",
       "cita": "Prefiero a Denis ahí rondando",
       "opciones": [
+        "Aleix Vidal",
         "Denis Suárez",
         "Paulinho",
-        "Aleix Vidal",
         "Arda Turan"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "Joni expresó su resignación admitiendo que prefería mil veces a Denis Suárez rondando antes que poner a André Gomes.",
       "anio": 2017
     },
@@ -462,12 +462,12 @@
       "pregunta": "¿A qué ilustre técnico de La Liga apodó Jorge como 'TheRatMax'?",
       "cita": "Pepe Bordalas. TheRatMax",
       "opciones": [
-        "Diego Simeone",
-        "Pepe Bordalás",
         "Quique Sánchez Flores",
-        "José Mourinho"
+        "José Mourinho",
+        "Pepe Bordalás",
+        "Diego Simeone"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "Jorge definió al técnico del Getafe, Pepe Bordalás, con el título honorífico de 'TheRatMax' por su particular estilo futbolístico.",
       "anio": 2017
     },
@@ -475,12 +475,12 @@
       "pregunta": "¿Quién se vino arriba en 2017 colocando a Nicolás Otamendi en el mismísimo podio planetario de centrales?",
       "cita": "Otamendi. Top 3 centrales del mundo",
       "opciones": [
-        "Jorge",
-        "Miki",
         "Joni",
-        "Germi"
+        "Germi",
+        "Jorge",
+        "Miki"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "Miki soltó tremenda perla alabando el nivel de Otamendi en el Manchester City de Guardiola, desatando la incredulidad del grupo.",
       "anio": 2017
     },
@@ -488,10 +488,10 @@
       "pregunta": "¿Qué catástrofe laboral y meteorológica tenía a Germi agobiadísimo en el trabajo durante una tarde de fútbol?",
       "cita": "Mas de 100 partidos cancelados en el finde",
       "opciones": [
-        "Una ola de frío con más de 100 partidos suspendidos por nieve",
+        "Más de 100 partidos suspendidos por nieve",
+        "Una inundación que anegó varios campos",
         "Una huelga salvaje de árbitros",
-        "Un fallo masivo en las conexiones de streaming",
-        "Una inundación que anegó varios campos"
+        "Un fallo masivo en las conexiones de streaming"
       ],
       "correcta": 0,
       "explicacion": "Germi estaba hasta arriba de faena por culpa de la nieve, teniendo que gestionar la cancelación de más de cien partidos ese fin de semana.",
@@ -502,11 +502,11 @@
       "cita": "Pon mas cemento",
       "opciones": [
         "Mete cinco centrales",
-        "Pon mas cemento",
-        "Juega con dos porteros",
-        "Aparca el tractor"
+        "Aparca el tractor",
+        "Pon más cemento",
+        "Juega con dos porteros"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "A Jorge le desesperaba el doble pivote 'cemento' de Valverde y cargó contra su empeño de meter músculo en vez de fútbol.",
       "anio": 2017
     },
@@ -514,25 +514,25 @@
       "pregunta": "¿A qué costumbre futbolera de rata de alcantarilla confesó recurrir Miki los domingos de jornada de liga?",
       "cita": "Vosotros tmb os esperáis a que pite el final para ver la clasificación like rats?",
       "opciones": [
-        "Esperar a que pite el árbitro para mirar la clasificación",
         "Mirar los resultados de los rivales antes de que empiece su partido",
-        "Poner la radio sólo si va perdiendo el rival directo",
-        "Apostar en contra de su propio equipo para no sufrir"
+        "Esperar a que pite el árbitro para mirar la clasificación",
+        "Apostar en contra de su propio equipo para no sufrir",
+        "Poner la radio sólo si va perdiendo el rival directo"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "Miki preguntó si ellos también esperaban con ansia viva a que pitaran el final para consultar la tabla clasificatoria actualizada como auténticas ratas.",
       "anio": 2017
     },
     {
-      "pregunta": "Tras un partido del Barça, Joni salió a reivindicar la actuación de Thomas Vermaelen con un argumento definitivo e incontestable. ¿Cuál fue?",
+      "pregunta": "Tras un partido del Barça en Mestalla, ¿quién salió a reivindicar la actuación de Thomas Vermaelen porque no encajaron gol y acabó sano?",
       "cita": "Y ha acabado el partido",
       "opciones": [
-        "Germi",
-        "Jorge",
         "Joni",
-        "Miki"
+        "Germi",
+        "Miki",
+        "Jorge"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Joni defendió que Vermaelen había estado soberbio porque no encajaron gol y, milagro de la medicina, ¡terminó los 90 minutos sin lesionarse!",
       "anio": 2017
     },
@@ -542,8 +542,8 @@
       "opciones": [
         "Jorge",
         "Germi",
-        "Feme",
-        "Joni"
+        "Joni",
+        "Feme"
       ],
       "correcta": 1,
       "explicacion": "Germi planteó la jugada maestra de apostar al Madrid: si gana te llevas 105 pavos de consuelo, y si gana el Barça pierdes 50 pero la fiesta no te la quita nadie.",
@@ -553,9 +553,9 @@
       "pregunta": "Con el Barça sufriendo contra el Villarreal, ¿a qué entrenador dedicó Jorge un efusivo y cariñoso insulto?",
       "cita": "Hijo de mil putas",
       "opciones": [
+        "Unai Emery",
         "Marcelino",
         "Quique Setién",
-        "Unai Emery",
         "Javi Calleja"
       ],
       "correcta": 3,
@@ -563,15 +563,15 @@
       "anio": 2017
     },
     {
-      "pregunta": "¿Cómo bautizó Jorge la pesadilla de jugar el último turno del domingo a las 20:45 con todos los rivales habiendo sumado de 3?",
+      "pregunta": "¿Quién bautizó como «TheAgonia» la pesadilla de jugar el último turno del domingo a las 20:45 con todos los rivales habiendo ganado?",
       "cita": "TheAgonia",
       "opciones": [
         "Joni",
-        "Miki",
+        "Jorge",
         "Germi",
-        "Jorge"
+        "Miki"
       ],
-      "correcta": 3,
+      "correcta": 1,
       "explicacion": "Jorge bautizó ese horario como 'TheAgonia' al tener que jugar bajo la presión de ver a Madrid, Atleti y Valencia habiendo ganado ya sus partidos.",
       "anio": 2017
     },
@@ -579,9 +579,9 @@
       "pregunta": "Feme estaba haciendo un curso de formación de Decathlon y le preguntó a Humpa si lo impartía él. ¿Con qué supuesta lección inicial bromeó Joni?",
       "cita": "Tema 1. Que pa?",
       "opciones": [
-        "Tema 1. Que pa?",
-        "Tema 1. La colocación del botellero",
+        "Tema 1. ¿Qué pa?",
         "Tema 1. Cómo fingir que trabajas",
+        "Tema 1. La colocación del botellero",
         "Tema 1. Descuentos a colegas"
       ],
       "correcta": 0,
@@ -592,10 +592,10 @@
       "pregunta": "¿Quién reaccionó con auténtico asco a un reportaje de La Sexta afirmando que si fuera de Vox les metía una querella criminal?",
       "cita": "Por cierto, el reportaje de ayer de la sexta es lo más vomitivo que he visto nunca en la tele. Soy vox y les meto una querella",
       "opciones": [
-        "Germi",
+        "Feme",
         "Joni",
-        "Jorge",
-        "Feme"
+        "Germi",
+        "Jorge"
       ],
       "correcta": 1,
       "explicacion": "Joni se quedó a gusto rajando de una pieza periodística de La Sexta sobre el perfil de los votantes de Vox que le pareció vomitiva.",
@@ -605,38 +605,38 @@
       "pregunta": "Tras un penalti en el minuto 91 que salvó al Athletic Club contra el Girona, ¿quién denunció la recurrente 'ayudita' que siempre reciben los leones?",
       "cita": "El tipico penalti de tooooodaaa la vidaaa al Bilbao en el ultimo minuto con 0-0",
       "opciones": [
-        "Germi",
-        "Joni",
+        "Feme",
         "Jorge",
-        "Feme"
+        "Germi",
+        "Joni"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Germi protestó amargamente asegurando que al Athletic siempre le cae un penalti milagroso en los minutos finales para salvarle los muebles.",
       "anio": 2018
     },
     {
       "pregunta": "Miki comparó una bajada de pantalones histórica de Jorge con otra de sus capitulaciones más sonadas. ¿Cuál fue aquel precedente de 2009?",
-      "cita": "La bajada de pantalones de jorge ha sido la más épica desde su abdicación  ante la calidad de la serie dexter allá por 2009",
+      "cita": "La bajada de pantalones de jorge ha sido la más épica desde su abdicación ante la calidad de la serie dexter allá por 2009",
       "opciones": [
-        "Su abdicación ante la calidad de la serie Dexter en 2009",
-        "Cuando reconoció que Lost era una obra maestra",
+        "Cuando tuvo que comerse sus palabras sobre Breaking Bad",
         "Cuando admitió que le gustaba Cristiano Ronaldo",
-        "Cuando tuvo que comerse sus palabras sobre Breaking Bad"
+        "Cuando reconoció que Lost era una obra maestra",
+        "Su abdicación ante la calidad de la serie Dexter en 2009"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Miki tiró de memoria histórica del grupo para recordarle a Jorge cómo en 2009 tuvo que agachar la cabeza y reconocer que la serie Dexter era buenísima.",
       "anio": 2020
     },
     {
-      "pregunta": "Aprovechando el cumpleaños de Pau, ¿qué plan festivo de dudosa legalidad propuso Feme para ponerse finos?",
+      "pregunta": "Aprovechando el cumpleaños de Pau en 2020, ¿quién propuso montar una «private party en la muralla»?",
       "cita": "private party en la muralla",
       "opciones": [
-        "Germi",
-        "Miki",
         "Feme",
-        "Joni"
+        "Joni",
+        "Miki",
+        "Germi"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Feme propuso organizar una fiesta privada y mamarse en la Muralla de Alcira para celebrar el cumpleaños de Pau.",
       "anio": 2020
     },
@@ -644,25 +644,25 @@
       "pregunta": "Feme arremetió contra la doble moral del PSG por hincar la rodilla en el campo contra el racismo. ¿Por qué le parecía tan hipócrita?",
       "cita": "Donde los derechos humano se los pasan por los forros de mis cojone",
       "opciones": [
-        "Porque están pagados por Qatar, donde los derechos humanos no existen",
+        "Porque sus ultras tenían antecedentes violentos",
         "Porque sus jugadores evaden impuestos masivamente",
         "Porque no respetaban ninguna norma del protocolo Covid",
-        "Porque sus ultras tenían antecedentes violentos"
+        "Porque Qatar los financia sin respetar los derechos humanos"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "A Feme le dio la risa ver a los futbolistas del PSG arrodillándose en protesta cuando el club está financiado por el régimen qatarí.",
       "anio": 2020
     },
     {
-      "pregunta": "Indignado con las noticias fiscales de Juan Carlos I y sus ganas de volver a vivir en Zarzuela, ¿quién soltó este grito en mayúsculas?",
+      "pregunta": "Indignado con las noticias fiscales de Juan Carlos I y sus ganas de volver a Zarzuela, ¿quién gritó «CON LO QUE TE PAGAMOS LOS ESPAÑOLES, NO TE LLEGABA?»?",
       "cita": "CON LO QUE TE PAGAMOS LOS ESPAÑOLES, NO TE LLEGABA?",
       "opciones": [
         "Feme",
         "Germi",
-        "Joni",
-        "Jorge"
+        "Jorge",
+        "Joni"
       ],
-      "correcta": 3,
+      "correcta": 2,
       "explicacion": "Jorge montó en cólera en el grupo despotricando contra el rey emérito Juan Carlos I y sus regularizaciones fiscales a golpe de talonario.",
       "anio": 2020
     },
@@ -670,12 +670,12 @@
       "pregunta": "En pleno debate sobre las corruptelas y desmanes de la Casa Real española, ¿quién remató la faena recordando la muerte del hermano del Rey emérito?",
       "cita": "Hombre desde que se cargo a su hermano...",
       "opciones": [
+        "Humpa",
         "Feme",
-        "Jorge",
         "Miki",
-        "Humpa"
+        "Jorge"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "Feme puso la guinda al debate republicano del grupo recordando el oscuro episodio de la infancia de Juan Carlos I con su hermano Alfonso.",
       "anio": 2020
     },
@@ -683,12 +683,12 @@
       "pregunta": "Jorge no paraba de quejarse de la estafa de los sobres de FIFA Ultimate Team. ¿Cuál fue el mejor jugador que le tocó en todo el año?",
       "cita": "Un Timo Werner lo mejor que me ha tocado German",
       "opciones": [
-        "Adama Traoré",
-        "Timo Werner",
         "Harry Kane",
-        "Anthony Martial"
+        "Anthony Martial",
+        "Adama Traoré",
+        "Timo Werner"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "Para desesperación de Jorge tras invertir horas y mosqueos, su recompensa cumbre en los sobres de FIFA fue un triste Timo Werner.",
       "anio": 2020
     },
@@ -696,12 +696,12 @@
       "pregunta": "De cara a una boda en 2021, ¿en qué prometió Feme convertir a Germi tras meterlo en el gimnasio?",
       "cita": "Un auténtico mastodonte",
       "opciones": [
-        "Un auténtico mastodonte",
+        "Un figurín de pasarela",
         "Un armario empotrado",
-        "El nuevo Cristiano Ronaldo",
-        "Un figurín de pasarela"
+        "Un auténtico mastodonte",
+        "El nuevo Cristiano Ronaldo"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Feme le dijo al grupo que se despidieran del Germán que conocían, porque lo iba a poner mazadísimo para la boda hasta ser un auténtico mastodonte.",
       "anio": 2021
     },
@@ -709,12 +709,12 @@
       "pregunta": "¿Qué dijo Feme tajantemente en diciembre de 2021 cuando Jorge mencionó a Marzal en el grupo?",
       "cita": "Marzal?? Ese ya no tiene voto",
       "opciones": [
-        "Marzal?? Ese ya no tiene voto",
-        "Marzal está missing desde hace meses",
         "A ese ni lo menciones que no viene nunca",
-        "Marzal ya no es del Triangulito"
+        "Marzal está missing desde hace meses",
+        "Marzal ya no es del Triangulito",
+        "Marzal?? Ese ya no tiene voto"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Jorge preguntó insistentemente si se podía usar cierto enlace mencionando a Marzal, a lo que Feme sentenció que ya no tenía derecho a voto.",
       "anio": 2021
     },
@@ -722,12 +722,12 @@
       "pregunta": "¿Quién anunció triunfalmente en diciembre de 2021 que ya tenía puesta la tercera dosis de la vacuna?",
       "cita": "3ª dosis IN! Con Moderna",
       "opciones": [
-        "Hugo",
-        "Feme",
         "Jorge",
-        "Miki"
+        "Miki",
+        "Hugo",
+        "Feme"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Hugo anunció orgulloso su pinchazo de Moderna, desatando una conversación sobre antivacunas y anécdotas de camareras.",
       "anio": 2021
     },
@@ -735,12 +735,12 @@
       "pregunta": "¿Qué contó Hugo que presenció en Alicante relacionado con la pandemia?",
       "cita": "Buah pues el diumenge passat en Alacant van fer una manifestació negación usted de estos",
       "opciones": [
+        "Una manifestación negacionista con pintas increíbles",
         "Una fiesta clandestina en la playa del Postiguet",
-        "Una manifestación negacionista con unas pintas y barbaridades increíbles",
         "Una cola de tres horas para hacerse una PCR",
         "Un altercado en un bar por pedir el pasaporte COVID"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Hugo comentó asombrado las pintas y las 'animalaes' que soltaron en una manifestación negacionista en Alicante.",
       "anio": 2021
     },
@@ -748,25 +748,25 @@
       "pregunta": "¿A precio de qué alimento de lujo comparó Joni el coste de la luz en su crítica política de 2021?",
       "cita": "Que sus padres no tengan un duro porque la luz está a precio de gambón de denia eso es un tema menor",
       "opciones": [
+        "Angulas de la Albufera",
         "Jamón de bellota 5 Jotas",
-        "Gamba roja de Jávea",
-        "Gambón de denia",
-        "Angulas de la Albufera"
+        "Gambón de Dénia",
+        "Gamba roja de Jávea"
       ],
       "correcta": 2,
       "explicacion": "Joni criticó las prioridades del gobierno y la campaña de huelga de juguetes ironizando con que la luz estaba a precio de gambón de Dénia.",
       "anio": 2021
     },
     {
-      "pregunta": "¿Quién soltó esta reflexión indignado con las campañas institucionales en diciembre de 2021?",
+      "pregunta": "¿Quién soltó «A ver, aquí el gobierno está a lo que la gente le importa. A la huelga de juguetes para que los niños jueguen con muñecas»?",
       "cita": "A ver, aquí el gobierno está a lo que la gente le importa. A la huelga de juguetes para que los niños jueguen con muñecas",
       "opciones": [
-        "Joni",
         "Jorge",
+        "Germi",
         "Humpa",
-        "Germi"
+        "Joni"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Joni tiró de sarcasmo político criticando las campañas del ministerio de consumo sobre los juguetes sexistas.",
       "anio": 2021
     },
@@ -787,12 +787,12 @@
       "pregunta": "Tras la eliminación de Portugal y España en Qatar 2022, ¿qué lamento soltó Jorge?",
       "cita": "Nos los podríamos haber follado",
       "opciones": [
-        "Teníamos el cuadro regalado",
-        "Luis Enrique nos ha condenado",
         "Nos los podríamos haber follado",
-        "Era el año para ganar la segunda"
+        "Era el año para ganar la segunda",
+        "Teníamos el cuadro regalado",
+        "Luis Enrique nos ha condenado"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Jorge se lamentaba del nivel y las oportunidades perdidas diciendo que España se podría haber merendado a los rivales del cuadro.",
       "anio": 2022
     },
@@ -800,12 +800,12 @@
       "pregunta": "¿Qué ambicioso proyecto mediático propuso Feme de cara al siguiente Mundial de fútbol?",
       "cita": "Triangulito Televisión",
       "opciones": [
-        "Triangulito Televisión",
         "El Chiringuito de Dénia",
         "TT Radio Marca",
-        "Triángulo Deportes Live"
+        "Triángulo Deportes Live",
+        "Triangulito Televisión"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Feme se vino arriba y propuso viajar al próximo Mundial y retransmitirlo en directo bajo la marca TTv (Triangulito Televisión).",
       "anio": 2022
     },
@@ -813,12 +813,12 @@
       "pregunta": "¿A qué futbolista llamó 'un gandul' Jorge mientras comparaba a Tchouaméni con los centrocampistas franceses?",
       "cita": "Que es un gandul",
       "opciones": [
+        "Rabiot",
         "Pogba",
-        "Kanté",
         "Benzema",
-        "Rabiot"
+        "Kanté"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "Jorge defendió que era mucho mejor que jugara Tchouaméni antes que Pogba, al que catalogó directamente de gandul.",
       "anio": 2022
     },
@@ -826,12 +826,12 @@
       "pregunta": "Cuando Miki confesó que prefería que ganase Francia antes que Inglaterra, ¿cómo reaccionó Feme?",
       "cita": "A que voy a tu casa y te mato?",
       "opciones": [
-        "Te retiro la palabra hasta 2026",
-        "A que voy a tu casa y te mato?",
-        "No tienes ni idea de fútbol internacional",
-        "Vete con Macron a comer croissants"
+        "¿No tienes ni idea de fútbol?",
+        "¿Vete con Macron a comer croissants?",
+        "¿Te retiro la palabra hasta 2026?",
+        "¿A que voy a tu casa y te mato?"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "A Feme casi le da un síncope al leer a Miki apoyando a Francia y le soltó una amenaza fraternal directa al chat.",
       "anio": 2022
     },
@@ -839,12 +839,12 @@
       "pregunta": "¿Qué ambiente reportó Jorge en Gandía durante la noche del Mundial?",
       "cita": "Me dicen que en la plaza del Ausias",
       "opciones": [
-        "Toda la plaza vacía con frío polar",
-        "Pelea multitudinaria entre hinchas",
         "Petado de moros con música y tal",
+        "Pelea multitudinaria entre hinchas",
+        "Toda la plaza vacía con frío polar",
         "La policía desalojando las terrazas"
       ],
-      "correcta": 2,
+      "correcta": 0,
       "explicacion": "Jorge avisó al grupo de que en la plaza Ausiàs March estaba repleto celebrando la victoria previa de Marruecos.",
       "anio": 2022
     },
@@ -852,12 +852,12 @@
       "pregunta": "¿Cómo calificó Feme una hipotética semifinal entre Francia y Marruecos?",
       "cita": "Derby",
       "opciones": [
-        "Derby",
-        "Guerra civil",
+        "La final anticipada",
         "El verdadero Clásico",
-        "La final anticipada"
+        "Derby",
+        "Guerra civil"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Al ver el cuadro, Feme preguntó si Francia se cruzaba con Marruecos y sentenció con humor que era un 'Derby'.",
       "anio": 2022
     },
@@ -865,12 +865,12 @@
       "pregunta": "Cuando Harry Kane mandó a las nubes el segundo penalti contra Francia, ¿por qué presumió Jorge de haberlo predicho?",
       "cita": "Y repite lanzador eh",
       "opciones": [
-        "Porque Kane es un pechofrío",
-        "Porque repetir lanzador de penalti en el mismo partido es un error",
         "Porque Lloris lo conoce del Tottenham",
-        "Porque los ingleses siempre fallan en los penaltis"
+        "Porque los ingleses siempre fallan penaltis",
+        "Porque Kane es un pechofrío",
+        "Porque repetir lanzador de penalti es un error"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "Jorge avisó de que repetir lanzador en el mismo partido era un grave error antes de que Kane lo mandara al cielo.",
       "anio": 2022
     },
@@ -878,12 +878,12 @@
       "pregunta": "Ante una noticia bizarra de un accidente en un garaje compartida por Joni en 2023, ¿quién ejerció de perito forense en el chat?",
       "cita": "Yo creo que estaba fuera del coche y quería entrar, y le habrá pillado la columna esa",
       "opciones": [
-        "Marzal",
         "Hugo",
         "Héctor",
+        "Marzal",
         "Germi"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Marzal elaboró una minuciosa teoría sobre cómo la víctima intentaba entrar o salir del vehículo y quedó atrapada con la columna.",
       "anio": 2023
     },
@@ -891,10 +891,10 @@
       "pregunta": "¿Qué club de fútbol le provocaba absoluta indiferencia a Jorge a finales de 2023?",
       "cita": "Nunca me había producido la indiferencia que me produce ahora mismo el Barça",
       "opciones": [
-        "El Valencia CF",
+        "La Selección Española",
         "El Barça",
-        "El PSG",
-        "La Selección Española"
+        "El Valencia CF",
+        "El PSG"
       ],
       "correcta": 1,
       "explicacion": "Jorge confesó su apatía total hacia el FC Barcelona de Xavi, diciendo que nunca le había producido tanta indiferencia.",
@@ -904,12 +904,12 @@
       "pregunta": "Como alternativa al fútbol aburrido, ¿a qué deporte sugirió Miki aficionarse irónicamente?",
       "cita": "Welcome to the club. Habrá que aficionarse al balonmano",
       "opciones": [
-        "Al pádel",
-        "Al balonmano",
         "A la petanca",
-        "Al curling"
+        "Al curling",
+        "Al pádel",
+        "Al balonmano"
       ],
-      "correcta": 1,
+      "correcta": 3,
       "explicacion": "Miki le dio la bienvenida al club del desánimo futbolero a Jorge proponiendo pasarse al balonmano.",
       "anio": 2023
     },
@@ -917,12 +917,12 @@
       "pregunta": "¿Qué deporte reconoció Jorge que le gustaba bastante en sustitución del fútbol?",
       "cita": "La NFL",
       "opciones": [
-        "La NBA",
         "La NFL",
         "La Fórmula 1",
+        "La NBA",
         "El tenis"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Jorge admitió que el fútbol americano (NFL) le estaba llenando el vacío deportivo que dejaba el fútbol tradicional.",
       "anio": 2023
     },
@@ -930,12 +930,12 @@
       "pregunta": "¿Quién alertó con tintes trágicos compartiendo un vídeo a primera hora de la mañana: 'Se nos va España señores'?",
       "cita": "Se nos va España señores",
       "opciones": [
-        "Joni",
         "Jorge",
         "Feme",
-        "Humpa"
+        "Humpa",
+        "Joni"
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicacion": "Joni mandó un enlace a Twitter a las 7:44 de la mañana proclamando con drama que 'Se nos va España señores'.",
       "anio": 2025
     }
